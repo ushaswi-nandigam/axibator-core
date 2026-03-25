@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #015352;
+  --color-brand-secondary: #16A085;
+  --color-brand-accent: #F39C12;
+  --color-brand-accent-light: #FCD76A;
+  --color-bg-base: #F8F9F9;
+  --color-text-base: #2C3E50;
+
+  --font-onest: "Onest", sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 8s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(1.1); }
+  }
+}
+
+@layer base {
+  body {
+    @apply font-onest antialiased bg-bg-base text-text-base;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-2xl border border-brand-secondary/20 shadow-2xl rounded-3xl overflow-hidden;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center px-8 py-4 text-white bg-gradient-to-r from-brand-primary to-brand-secondary rounded-2xl shadow-xl hover:shadow-brand-secondary/25 transform hover:scale-105 transition-all duration-300 overflow-hidden font-bold;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-4 text-brand-primary bg-white/80 backdrop-blur-sm border-2 border-brand-secondary/30 rounded-2xl shadow-xl hover:shadow-2xl hover:bg-brand-secondary/10 transition-all duration-300 font-bold;
+  }
+}
