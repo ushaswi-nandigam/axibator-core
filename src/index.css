@@ -2,18 +2,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-primary: #015352;
-  --color-brand-secondary: #16A085;
-  --color-brand-accent: #F39C12;
-  --color-brand-accent-light: #FCD76A;
-  --color-bg-base: #F8F9F9;
-  --color-text-base: #2C3E50;
+  --color-brand-primary: #4280F4;
+  --color-brand-secondary: #2563EB;
+  --color-brand-accent: #4280F4;
+  --color-brand-accent-light: #EBF2FF;
+  --color-bg-base: #FFFFFF;
+  --color-text-base: #000000;
 
   --font-onest: "Onest", sans-serif;
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-float-slow: float 8s ease-in-out infinite;
   --animate-pulse-slow: pulse-slow 4s ease-in-out infinite;
+  --animate-glow: glow 3s ease-in-out infinite;
 
   @keyframes float {
     0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -24,24 +25,54 @@
     0%, 100% { opacity: 0.1; transform: scale(1); }
     50% { opacity: 0.3; transform: scale(1.1); }
   }
+
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(66, 128, 244, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(66, 128, 244, 0.6); }
+  }
 }
 
 @layer base {
   body {
     @apply font-onest antialiased bg-bg-base text-text-base;
   }
+
+  ::selection {
+    background-color: #4280F4;
+    color: #FFFFFF;
+  }
 }
 
 @layer components {
   .glass-card {
-    @apply bg-white/80 backdrop-blur-2xl border border-brand-secondary/20 shadow-2xl rounded-3xl overflow-hidden;
+    @apply bg-white/90 backdrop-blur-2xl border border-[#D9D9D9] shadow-2xl rounded-3xl overflow-hidden;
+  }
+
+  .glass-card-dark {
+    @apply bg-black/80 backdrop-blur-2xl border border-white/10 shadow-2xl rounded-3xl overflow-hidden;
   }
 
   .btn-primary {
-    @apply relative inline-flex items-center justify-center px-8 py-4 text-white bg-gradient-to-r from-brand-primary to-brand-secondary rounded-2xl shadow-xl hover:shadow-brand-secondary/25 transform hover:scale-105 transition-all duration-300 overflow-hidden font-bold;
+    @apply relative inline-flex items-center justify-center px-8 py-4 text-white bg-[#4280F4] hover:bg-[#2563EB] rounded-2xl shadow-xl transform hover:scale-105 transition-all duration-300 overflow-hidden font-bold;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center px-8 py-4 text-brand-primary bg-white/80 backdrop-blur-sm border-2 border-brand-secondary/30 rounded-2xl shadow-xl hover:shadow-2xl hover:bg-brand-secondary/10 transition-all duration-300 font-bold;
+    @apply inline-flex items-center justify-center px-8 py-4 text-[#4280F4] bg-white border-2 border-[#4280F4] rounded-2xl shadow-xl hover:shadow-2xl hover:bg-[#4280F4]/5 transition-all duration-300 font-bold;
+  }
+
+  .section-label {
+    @apply inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-[#4280F4]/10 text-[#4280F4] border border-[#4280F4]/20;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #D9D9D9;
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #4280F4;
+    border-radius: 10px;
   }
 }
