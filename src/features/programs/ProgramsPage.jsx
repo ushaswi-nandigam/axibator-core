@@ -16,8 +16,8 @@ const ProgramsPage = () => {
         "Zero-jargon business foundations"
       ],
       icon: Zap,
-      color: "from-[#F39C12] to-[#FCD76A]",
-      textColor: "text-[#F39C12]",
+      color: "from-[#4280F4] to-[#93B4F8]",
+      textColor: "text-[#4280F4]",
       cohort: "Next Cohort: Aug 15",
       type: "Idea Validation"
     },
@@ -33,8 +33,8 @@ const ProgramsPage = () => {
           "Grants up to ₹2.5L based on progress"
       ],
       icon: Rocket,
-      color: "from-[#015352] to-[#16A085]",
-      textColor: "text-[#015352]",
+      color: "from-[#000000] to-[#4280F4]",
+      textColor: "text-[#000000]",
       cohort: "Rolling Applications",
       type: "Flagship Growth"
     },
@@ -50,8 +50,8 @@ const ProgramsPage = () => {
           "Residency stipend for food/travel"
       ],
       icon: Mountain,
-      color: "from-[#16A085] to-[#015352]",
-      textColor: "text-[#16A085]",
+      color: "from-[#4280F4] to-[#000000]",
+      textColor: "text-[#4280F4]",
       cohort: "Next Cohort: Sep 1",
       type: "Rural Residency"
     },
@@ -67,15 +67,15 @@ const ProgramsPage = () => {
             "Path to startup leadership"
         ],
         icon: Target,
-        color: "from-[#2C3E50] to-[#015352]",
-        textColor: "text-[#2C3E50]",
+        color: "from-[#000000] to-[#000000]",
+        textColor: "text-[#000000]",
         cohort: "Self-Paced Track",
         type: "Apprenticeship"
       }
   ];
 
   return (
-    <div className="pt-24 lg:pt-32 min-h-screen bg-[#F8F9F9] relative overflow-hidden">
+    <div className="pt-24 lg:pt-32 min-h-screen bg-[#FFFFFF] relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_100%,rgba(1,83,82,0.05),transparent_50%)]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -84,7 +84,7 @@ const ProgramsPage = () => {
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#015352]/10 text-[#015352] text-sm font-bold mb-6"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#000000]/10 text-[#000000] text-sm font-bold mb-6"
           >
             <Sparkles className="w-4 h-4" />
             <span>Structured Sprints</span>
@@ -92,7 +92,7 @@ const ProgramsPage = () => {
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl sm:text-5xl lg:text-7xl font-bold bg-gradient-to-r from-[#015352] via-[#16A085] to-[#015352] bg-clip-text text-transparent mb-8"
+            className="text-4xl sm:text-5xl lg:text-7xl font-bold bg-gradient-to-r from-[#000000] via-[#4280F4] to-[#000000] bg-clip-text text-transparent mb-8"
           >
             Programs Built for <br /> Bharat's Builders
           </motion.h1>
@@ -100,7 +100,7 @@ const ProgramsPage = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-lg lg:text-xl text-[#2C3E50]/70 max-w-3xl mx-auto leading-relaxed font-semibold"
+            className="text-lg lg:text-xl text-[#000000]/70 max-w-3xl mx-auto leading-relaxed font-semibold"
           >
             "No jargon. No hierarchy. Just structured action to help you launch, grow, and scale."
           </motion.p>
@@ -114,7 +114,7 @@ const ProgramsPage = () => {
               initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="bg-white/80 backdrop-blur-2xl rounded-[2.5rem] border border-[#16A085]/20 shadow-2xl overflow-hidden group flex flex-col lg:flex-row hover:shadow-[#16A085]/10 transition-shadow duration-500"
+              className="bg-white/80 backdrop-blur-2xl rounded-[2.5rem] border border-[#4280F4]/20 shadow-2xl overflow-hidden group flex flex-col lg:flex-row hover:shadow-[#4280F4]/10 transition-shadow duration-500"
             >
               <div className={`lg:w-1/3 bg-gradient-to-br ${p.color} p-12 flex flex-col justify-between text-white relative`}>
                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none" />
@@ -137,18 +137,18 @@ const ProgramsPage = () => {
               </div>
 
               <div className="flex-1 p-8 lg:p-12">
-                 <div className={`inline-block px-4 py-2 rounded-full font-black text-sm mb-6 ${p.textColor} bg-[#16A085]/5 shadow-sm`}>
+                 <div className={`inline-block px-4 py-2 rounded-full font-black text-sm mb-6 ${p.textColor} bg-[#4280F4]/5 shadow-sm`}>
                     {p.label}
                  </div>
-                 <p className="text-xl text-[#2C3E50]/90 leading-relaxed mb-8 font-medium italic">
+                 <p className="text-xl text-[#000000]/90 leading-relaxed mb-8 font-medium italic">
                     {p.desc}
                  </p>
                  
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                     {p.points.map((point, idx) => (
-                        <div key={idx} className="flex items-start bg-[#F8F9F9] p-4 rounded-2xl border border-[#16A085]/5 shadow-sm group-hover:bg-white transition-colors">
-                           <CircleCheckBig className="w-5 h-5 text-[#16A085] mr-4 flex-shrink-0 mt-0.5" />
-                           <span className="text-sm font-bold text-[#2C3E50]/80">{point}</span>
+                        <div key={idx} className="flex items-start bg-[#FFFFFF] p-4 rounded-2xl border border-[#4280F4]/5 shadow-sm group-hover:bg-white transition-colors">
+                           <CircleCheckBig className="w-5 h-5 text-[#4280F4] mr-4 flex-shrink-0 mt-0.5" />
+                           <span className="text-sm font-bold text-[#000000]/80">{point}</span>
                         </div>
                     ))}
                  </div>

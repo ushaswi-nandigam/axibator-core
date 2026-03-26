@@ -27,10 +27,10 @@ function App() {
   }, [pathname]);
 
   return (
-    <main className="min-h-screen bg-[#F8F9F9] selection:bg-[#16A085] selection:text-white relative overflow-x-hidden">
+    <main className="min-h-screen bg-[#FFFFFF] selection:bg-[#4280F4] selection:text-white relative overflow-x-hidden">
       {/* Scroll Progress Bar */}
       <motion.div 
-        className="fixed top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#015352] via-[#16A085] to-[#F39C12] z-[110] origin-left"
+        className="fixed top-0 left-0 right-0 h-1 bg-[#4280F4] z-[110] origin-left shadow-[0_0_8px_rgba(66,128,244,0.6)]"
         style={{ scaleX }}
       />
 

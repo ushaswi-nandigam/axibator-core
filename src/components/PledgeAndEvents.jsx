@@ -33,26 +33,35 @@ const PledgeAndEvents = () => {
   ];
 
   return (
-    <div className="space-y-16 lg:space-y-24 py-16 md:py-24 relative z-10 overflow-hidden">
+    <div className="space-y-16 lg:space-y-24 py-16 md:py-24 relative z-10 overflow-hidden bg-white">
       {/* Founder's Pledge */}
       <section id="pledge" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4 bg-gradient-to-r from-[#015352] to-[#16A085] bg-clip-text text-transparent">Founder's Pledge</h2>
+          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#4280F4]/8 border border-[#4280F4]/20 text-[#4280F4] text-xs font-bold uppercase tracking-widest mb-4">
+            Values
+          </div>
+          <h2 className="text-3xl lg:text-4xl font-black text-[#000000]">Founder's Pledge</h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {pledges.map((p, i) => (
             <motion.div 
               key={i}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: p.delay }}
-              className="bg-white/80 backdrop-blur-2xl rounded-2xl p-8 border border-[#16A085]/20 shadow-2xl text-center group hover:scale-[1.05] transition-all duration-300"
+              className="group relative bg-[#000000] rounded-2xl p-8 text-center border border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.15)] hover:shadow-[0_16px_50px_rgba(66,128,244,0.2)] hover:border-[#4280F4]/30 transition-all duration-300 hover:translate-y-[-4px] overflow-hidden"
             >
-              <div className="w-16 h-16 bg-gradient-to-br from-[#015352] to-[#16A085] rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl group-hover:rotate-12 transition-transform">
-                <p.icon className="w-8 h-8 text-white" />
+              {/* Subtle glow on hover */}
+              <div className="absolute top-0 left-0 right-0 h-0.5 bg-[#4280F4] opacity-60 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-40 h-40 bg-[#4280F4]/10 rounded-full blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              
+              <div className="relative z-10">
+                <div className="w-14 h-14 bg-[#4280F4] rounded-xl flex items-center justify-center mx-auto mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                  <p.icon className="w-7 h-7 text-white" />
+                </div>
+                <blockquote className="text-lg font-bold text-white italic leading-relaxed">"{p.text}"</blockquote>
               </div>
-              <blockquote className="text-xl font-bold text-[#2C3E50] italic">"{p.text}"</blockquote>
             </motion.div>
           ))}
         </div>
@@ -61,37 +70,42 @@ const PledgeAndEvents = () => {
       {/* Upcoming Events Preview */}
       <section id="events" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4 bg-gradient-to-r from-[#015352] to-[#16A085] bg-clip-text text-transparent">Upcoming Events Preview</h2>
-          <p className="text-base sm:text-lg text-[#2C3E50] max-w-2xl mx-auto">Join our community events across India</p>
+          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#4280F4]/8 border border-[#4280F4]/20 text-[#4280F4] text-xs font-bold uppercase tracking-widest mb-4">
+            Events
+          </div>
+          <h2 className="text-3xl lg:text-4xl font-black text-[#000000] mb-4">Upcoming Events</h2>
+          <p className="text-base sm:text-lg text-[#000000]/60 max-w-2xl mx-auto">Join our community events across India</p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {events.map((e, i) => (
             <motion.div 
               key={i}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
+              initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: e.delay }}
-              className="bg-white/80 backdrop-blur-2xl rounded-2xl border border-[#16A085]/20 shadow-2xl overflow-hidden group hover:scale-[1.02] transition-transform duration-300"
+              className="group bg-white border border-[#D9D9D9] rounded-2xl overflow-hidden shadow-sm hover:shadow-[0_12px_40px_rgba(66,128,244,0.1)] hover:border-[#4280F4]/25 transition-all duration-300 hover:translate-y-[-3px]"
             >
+              {/* Top colored stripe */}
+              <div className="h-1.5 bg-[#4280F4]" />
               <div className="p-8">
                 <div className="flex items-start justify-between mb-4">
-                  <span className="px-3 py-1 bg-[#16A085]/10 text-[#015352] text-xs font-bold rounded-full">{e.type}</span>
-                  <div className="text-right text-xs text-[#2C3E50]/70 font-semibold">{e.attendees} attendees</div>
+                  <span className="px-3 py-1.5 bg-[#4280F4]/8 text-[#4280F4] text-xs font-bold rounded-full border border-[#4280F4]/15">{e.type}</span>
+                  <div className="text-right text-xs text-[#000000]/40 font-semibold">{e.attendees} attendees</div>
                 </div>
-                <h3 className="text-2xl font-bold text-[#2C3E50] mb-2 group-hover:text-[#015352] transition-colors">{e.title}</h3>
-                <p className="text-[#2C3E50]/80 text-sm mb-6">{e.desc}</p>
-                <div className="space-y-3 text-sm text-[#2C3E50] font-medium">
+                <h3 className="text-2xl font-black text-[#000000] mb-2 group-hover:text-[#4280F4] transition-colors duration-200">{e.title}</h3>
+                <p className="text-[#000000]/60 text-sm mb-6">{e.desc}</p>
+                <div className="space-y-2.5 text-sm text-[#000000]/70 font-medium">
                   <div className="flex items-center">
-                    <Calendar className="w-4 h-4 mr-3 text-[#16A085]" />
+                    <Calendar className="w-4 h-4 mr-3 text-[#4280F4]" />
                     <span>{e.date}</span>
                   </div>
                   <div className="flex items-center">
-                    <Clock className="w-4 h-4 mr-3 text-[#16A085]" />
+                    <Clock className="w-4 h-4 mr-3 text-[#4280F4]" />
                     <span>{e.time}</span>
                   </div>
                   <div className="flex items-center">
-                    <MapPin className="w-4 h-4 mr-3 text-[#16A085]" />
+                    <MapPin className="w-4 h-4 mr-3 text-[#4280F4]" />
                     <span>{e.location}</span>
                   </div>
                 </div>
@@ -99,9 +113,12 @@ const PledgeAndEvents = () => {
             </motion.div>
           ))}
         </div>
-        <div className="text-center mt-12">
-          <a className="group inline-flex items-center justify-center px-8 py-4 text-brand-primary font-bold bg-white/80 backdrop-blur-sm border-2 border-brand-secondary/30 rounded-2xl shadow-xl hover:shadow-2xl hover:bg-brand-secondary/10 transition-all duration-300" href="/events/">
-            <Calendar className="w-5 h-5 mr-3" />
+        <div className="text-center mt-10">
+          <a 
+            className="group inline-flex items-center justify-center px-8 py-3.5 text-[#000000] font-bold bg-white border-2 border-[#D9D9D9] rounded-2xl shadow-sm hover:border-[#4280F4] hover:text-[#4280F4] transition-all duration-300" 
+            href="/events/"
+          >
+            <Calendar className="w-5 h-5 mr-3 opacity-60 group-hover:opacity-100 transition-opacity" />
             <span className="mr-2">See Full Calendar</span>
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </a>
